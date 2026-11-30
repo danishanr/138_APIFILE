@@ -68,7 +68,36 @@ Penulis.findByPk(penulis_id);
                     id: genre_ids
                 }
             });
+
+            await komik.setGenre(genres);
         }
 
+        const result = await Komik.finByPk(komik.id, {
+            include: [
+                {
+                    model: Penulis,
+                    as: "penulis"
+                },
+
+                {
+                    model: Genre,
+                    as: "genre",
+                    through : {
+                        attributes: []
+                    }
+                }
+            ]
+        });
+
+        return res.status(201).json({
+            message: "Komik berhasil ditambahkan.",
+            data: result
+        });
+
+
+    } catch (error) {
+        return res.status(500).json({
+            message: error.message
+        });
     }
 }
