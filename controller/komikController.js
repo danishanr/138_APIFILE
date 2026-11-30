@@ -148,13 +148,13 @@ async function update(req, res){
                     model: Genre,
                     as: "genre",
                     through: {
-                        attribute: []
+                        attributes: []
                     }
                 }
             ]
         });
 
-        return res.statis(200).json({
+        return res.status(200).json({
             message: "Komik berhasil diperbarui.",
             data: result
         });
@@ -168,7 +168,7 @@ async function update(req, res){
 
 async function remove(req, res) {
     try {
-        const { id } = req.status;
+        const { id } = req.params;
 
         const komik = await Komik.findByPk(id);
 
