@@ -42,8 +42,7 @@ async function create(req, res) {
             genre_ids
         } = req.body;
 
-        const penulis = await
-Penulis.findByPk(penulis_id);
+        const penulis = await Penulis.findByPk(penulis_id);
         if(!penulis) {
             return res.status(404).json({
                 message: "Penulis tidak ditemukan."
@@ -72,7 +71,7 @@ Penulis.findByPk(penulis_id);
             await komik.setGenre(genres);
         }
 
-        const result = await Komik.finByPk(komik.id, {
+        const result = await Komik.findByPk(komik.id, {
             include: [
                 {
                     model: Penulis,
@@ -116,10 +115,26 @@ async function update(req, res){
 
         const komik = await Komik.findByPk(id);
 
-        if(!komik) {
-        return res.status(404).json({
-            message: "Komik tidak ditemukan."
+            if(!komik) {
+            return res.status(404).json({
+                message: "Komik tidak ditemukan."
+            });
+        }
+        await komik.update({
+            judul,
+            sinopsis,
+            tahun_terbit,
+            penulis_id
         });
+
+        if (genre_ids) {
+            const genres = await Genre.findAll({
+                where: {
+                    id: genre_ids
+                }
+            })
+
+            await komik.setGenre(genres);
         }
     }
 }
