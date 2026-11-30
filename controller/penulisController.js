@@ -47,7 +47,7 @@ async function register(req, res) {
     }
 }
 
-async function login(re, res) {
+async function login(req, res) {
     try {
         const { email, password } = req.nody;
 

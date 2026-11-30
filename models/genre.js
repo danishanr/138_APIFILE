@@ -12,7 +12,7 @@ module.exports = (sequelize, DataTypes) => {
         },
         deskripsi: {
             type: DataTypes.TEXT,
-            allowNull: false
+            allowNull: true
         }
     }, {
         tableName: "genre",
